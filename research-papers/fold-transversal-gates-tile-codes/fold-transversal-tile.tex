@@ -1,0 +1,57 @@
+\documentclass[a4paper,leqno,dvipsnames,x11names]{article}
+
+\usepackage{ma_style}
+
+\usepackage{subfiles}
+\usepackage{shellesc}
+\usetikzlibrary{external}
+
+% Standalone chapter builds and builds without shell escape render figures inline.
+\ifSubfilesClassLoaded{}{%
+  \ifnum\ShellEscapeStatus=1\relax
+    \tikzexternalize[prefix=subfiles/tikz/tikz-cache/,only named=true]
+    % tikz-cd opens and closes its picture through macros the collector cannot scan.
+    \AddToHook{env/tikzcd/begin}{\tikzexternaldisable}
+  \fi
+}
+
+\begin{document}
+
+\title{\Large Fold-transversal Gates for Tile Codes}
+
+\author{\normalsize Leon Schropp}
+
+\date{\normalsize \today}
+
+\maketitle
+
+\tableofcontents
+
+
+\section{Preliminaries}
+
+\subfile{subfiles/complex}
+
+\subfile{subfiles/tile-codes}
+
+\section{Fold-transversal Gates for Tile Codes}
+
+\subfile{subfiles/gates}
+
+\newpage
+\appendix
+
+\section{Calculating the Tile Code complex \texorpdfstring{$\ktile^{\bullet}$}{K tile}}\label{app A}
+
+\subfile{subfiles/cech-calculation}
+
+\section{ZX-dualities from Serre-duality}\label{app B}
+
+\subfile{subfiles/serre-duality}
+
+\newpage
+\printbibliography
+
+\end{document}
+% Historical draft fragments are preserved in notes/fold-transversal-tile-legacy-drafts.tex.
+

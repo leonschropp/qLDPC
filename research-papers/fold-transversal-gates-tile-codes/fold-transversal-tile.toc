@@ -1,0 +1,10 @@
+\babel@toc {english}{}\relax 
+\contentsline {section}{\numberline {1}Preliminaries}{1}{section.1}%
+\contentsline {subsection}{\numberline {1.1}CSS codes and ZX-dualities}{1}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}Tile Codes}{2}{subsection.1.2}%
+\contentsline {subsubsection}{Stabilizer Tiles}{3}{section*.2}%
+\contentsline {section}{\numberline {2}Fold-transversal Gates for Tile Codes}{4}{section.2}%
+\contentsline {subsection}{\numberline {2.1}ZX-dualities for Tile Codes}{4}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Fold-transversal Gates for Tile Codes}{6}{subsection.2.2}%
+\contentsline {section}{\numberline {A}Calculating the Tile Code complex $\mathbf {K}_{\mathrm {tile}}^{\bullet }$}{11}{appendix.A}%
+\contentsline {section}{\numberline {B}ZX-dualities from Serre-duality}{13}{appendix.B}%

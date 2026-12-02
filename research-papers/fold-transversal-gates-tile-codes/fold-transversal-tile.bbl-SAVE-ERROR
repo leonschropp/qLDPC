@@ -1,0 +1,161 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{anyt/global//global/global/global}
+    \entry{bb24}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=24c9a39ca45192d3f4d9dcf09dd6c499}{%
+           family={Breuckmann},
+           familyi={B\bibinitperiod},
+           given={Nikolas\bibnamedelima P.},
+           giveni={N\bibinitperiod\bibinitdelim P\bibinitperiod}}}%
+        {{hash=85bd28809cc1fb3c64dc7018b685027f}{%
+           family={Burton},
+           familyi={B\bibinitperiod},
+           given={Simon},
+           giveni={S\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Verein zur Forderung des Open Access Publizierens in den Quantenwissenschaften}%
+      }
+      \strng{namehash}{b195867a74fb3773c58b3d8ede7e3612}
+      \strng{fullhash}{b195867a74fb3773c58b3d8ede7e3612}
+      \strng{fullhashraw}{b195867a74fb3773c58b3d8ede7e3612}
+      \strng{bibnamehash}{b195867a74fb3773c58b3d8ede7e3612}
+      \strng{authorbibnamehash}{b195867a74fb3773c58b3d8ede7e3612}
+      \strng{authornamehash}{b195867a74fb3773c58b3d8ede7e3612}
+      \strng{authorfullhash}{b195867a74fb3773c58b3d8ede7e3612}
+      \strng{authorfullhashraw}{b195867a74fb3773c58b3d8ede7e3612}
+      \field{labelalpha}{BB24}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{day}{13}
+      \field{issn}{2521-327X}
+      \field{journaltitle}{Quantum}
+      \field{month}{6}
+      \field{title}{Fold-Transversal {Clifford} Gates for Quantum Codes}
+      \field{volume}{8}
+      \field{year}{2024}
+      \field{dateera}{ce}
+      \field{pages}{1372}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.22331/q-2024-06-13-1372
+      \endverb
+      \verb{urlraw}
+      \verb http://dx.doi.org/10.22331/q-2024-06-13-1372
+      \endverb
+      \verb{url}
+      \verb http://dx.doi.org/10.22331/q-2024-06-13-1372
+      \endverb
+    \endentry
+    \entry{foag}{book}{}{}
+      \name{author}{1}{}{%
+        {{hash=fd27b54a95453be8ed6a0951d5bc5075}{%
+           family={Vakil},
+           familyi={V\bibinitperiod},
+           given={Ravi},
+           giveni={R\bibinitperiod}}}%
+      }
+      \strng{namehash}{fd27b54a95453be8ed6a0951d5bc5075}
+      \strng{fullhash}{fd27b54a95453be8ed6a0951d5bc5075}
+      \strng{fullhashraw}{fd27b54a95453be8ed6a0951d5bc5075}
+      \strng{bibnamehash}{fd27b54a95453be8ed6a0951d5bc5075}
+      \strng{authorbibnamehash}{fd27b54a95453be8ed6a0951d5bc5075}
+      \strng{authornamehash}{fd27b54a95453be8ed6a0951d5bc5075}
+      \strng{authorfullhash}{fd27b54a95453be8ed6a0951d5bc5075}
+      \strng{authorfullhashraw}{fd27b54a95453be8ed6a0951d5bc5075}
+      \field{labelalpha}{FOAG}
+      \field{sortinit}{F}
+      \field{sortinithash}{2638baaa20439f1b5a8f80c6c08a13b4}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{day}{21}
+      \field{month}{2}
+      \field{shorthand}{FOAG}
+      \field{title}{The Rising Sea: Foundations of Algebraic Geometry}
+      \field{year}{2024}
+      \field{dateera}{ce}
+      \verb{urlraw}
+      \verb http://math.stanford.edu/~vakil/216blog/FOAGfeb2124public.pdf
+      \endverb
+      \verb{url}
+      \verb http://math.stanford.edu/~vakil/216blog/FOAGfeb2124public.pdf
+      \endverb
+    \endentry
+    \entry{hartshorne}{book}{}{}
+      \name{author}{1}{}{%
+        {{hash=ee65baaab88f9233fbad3d51c399ee25}{%
+           family={Hartshorne},
+           familyi={H\bibinitperiod},
+           given={Robin},
+           giveni={R\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Springer}%
+      }
+      \strng{namehash}{ee65baaab88f9233fbad3d51c399ee25}
+      \strng{fullhash}{ee65baaab88f9233fbad3d51c399ee25}
+      \strng{fullhashraw}{ee65baaab88f9233fbad3d51c399ee25}
+      \strng{bibnamehash}{ee65baaab88f9233fbad3d51c399ee25}
+      \strng{authorbibnamehash}{ee65baaab88f9233fbad3d51c399ee25}
+      \strng{authornamehash}{ee65baaab88f9233fbad3d51c399ee25}
+      \strng{authorfullhash}{ee65baaab88f9233fbad3d51c399ee25}
+      \strng{authorfullhashraw}{ee65baaab88f9233fbad3d51c399ee25}
+      \field{labelalpha}{Har77}
+      \field{sortinit}{H}
+      \field{sortinithash}{23a3aa7c24e56cfa16945d55545109b5}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{number}{52}
+      \field{series}{Graduate Texts in Mathematics}
+      \field{title}{Algebraic Geometry}
+      \field{year}{1977}
+    \endentry
+    \entry{stacks-project}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=73ec191ee6d48770bbdc3214040549b8}{%
+           family={{The Stacks project authors}},
+           familyi={T\bibinitperiod}}}%
+      }
+      \strng{namehash}{73ec191ee6d48770bbdc3214040549b8}
+      \strng{fullhash}{73ec191ee6d48770bbdc3214040549b8}
+      \strng{fullhashraw}{73ec191ee6d48770bbdc3214040549b8}
+      \strng{bibnamehash}{73ec191ee6d48770bbdc3214040549b8}
+      \strng{authorbibnamehash}{73ec191ee6d48770bbdc3214040549b8}
+      \strng{authornamehash}{73ec191ee6d48770bbdc3214040549b8}
+      \strng{authorfullhash}{73ec191ee6d48770bbdc3214040549b8}
+      \strng{authorfullhashraw}{73ec191ee6d48770bbdc3214040549b8}
+      \field{labelalpha}{Stacks}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\url{https://stacks.math.columbia.edu}}
+      \field{shorthand}{Stacks}
+      \field{title}{The {Stacks} project}
+      \field{year}{2026}
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+

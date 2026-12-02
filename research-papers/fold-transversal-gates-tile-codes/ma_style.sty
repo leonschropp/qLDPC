@@ -1,0 +1,302 @@
+
+
+% Layout of Haine et al., "The condensed homotopy type of a scheme".
+\usepackage[a4paper,margin=1.25in]{geometry}
+\usepackage[skip=6pt plus 2pt]{parskip}
+\usepackage{xcolor}
+\definecolor{redLink}{RGB}{128,15,37}
+\definecolor{blueUrl}{RGB}{42,54,59}
+\usepackage[colorlinks=true,linktoc=all,linkcolor=redLink,citecolor=blueUrl,urlcolor=blueUrl,pdfusetitle,unicode]{hyperref}
+
+\usepackage[english]{babel}
+\usepackage{csquotes}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{mathtools}
+\usepackage{amsthm}
+\usepackage[lcgreekalpha,upint]{stix2}
+\usepackage{inconsolata}
+\usepackage[final,factor=1100,stretch=10,shrink=10]{microtype}
+\frenchspacing
+\usepackage{enumitem}
+\usepackage[noabbrev,nameinlink,capitalize]{cleveref}
+
+\usepackage{bm}
+
+\usepackage{tikz}
+\usetikzlibrary{positioning, arrows, cd}
+
+
+\usepackage[style=ieee-alphabetic,backend=biber,sorting=anyt,url=false]{biblatex}
+\addbibresource{fold-literature.bib}
+\AtEveryBibitem{\clearfield{issn}}
+\AtBeginBibliography{\small}
+\renewcommand*{\bibnamedash}{\underline{\hspace{3em}}\kern 0.1em}
+\renewcommand{\multicitedelim}{\addsemicolon\space}
+\DeclareFieldFormat{postnote}{#1}
+\DeclareFieldFormat{multipostnote}{#1}
+\DeclareFieldFormat[article,inbook,incollection,inproceedings,patent,thesis,unpublished]{title}{\textit{#1\isdot}}
+\DeclareFieldFormat{journaltitle}{#1}
+\DeclareFieldFormat[book,inbook,incollection,inproceedings]{series}{#1}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Contents and theorem layout used in the reference paper.
+\renewcommand{\contentsname}{\large Contents}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+% Theorem-like environments share the thm counter (numbered by section);
+% equations have their own independent counter.
+\numberwithin{equation}{section}
+\swapnumbers
+
+\theoremstyle{plain}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{lem}[thm]{Lemma}
+
+\theoremstyle{definition}
+\newtheorem{dfn}[thm]{Definition}
+\newtheorem{dfnlem}[thm]{Definition/Lemma}
+\newtheorem{conv}[thm]{Convention}
+\newtheorem{rmk}[thm]{Remark}
+\newtheorem{const}[thm]{Construction}
+\newtheorem{proofconst}[thm]{Proof/Construction}
+\newtheorem{notat}[thm]{Notation}
+\newtheorem{ex}[thm]{Example}
+\newtheorem{exs}[thm]{Examples}
+\newtheorem{warn}[thm]{Warning}
+\newtheorem{obs}[thm]{Observation}
+\newtheorem{goal}[thm]{Goal}
+\newtheorem{assu}[thm]{Assumption}
+\newtheorem{str}[thm]{Strategy}
+\newtheorem{red}[thm]{Reduction}
+\newtheorem{prelim}[thm]{Preliminaries}
+\newtheorem{quest}[thm]{Question}
+\newtheorem{conj}[thm]{Conjecture}
+\newtheorem{clm}[thm]{Claim}
+\newtheorem{nt}[thm]{Note}
+\newtheorem{fact}[thm]{Fact}
+% The abbreviated environment names need explicit cleveref names.
+\crefname{thm}{theorem}{theorems}
+\crefname{prop}{proposition}{propositions}
+\crefname{cor}{corollary}{corollaries}
+\crefname{lem}{lemma}{lemmas}
+\crefname{dfn}{definition}{definitions}
+\crefname{dfnlem}{definition/lemma}{definitions/lemmas}
+\crefname{conv}{convention}{conventions}
+\crefname{rmk}{remark}{remarks}
+\crefname{const}{construction}{constructions}
+\crefname{proofconst}{proof/construction}{proofs/constructions}
+\crefname{notat}{notation}{notations}
+\crefname{ex}{example}{examples}
+\crefname{exs}{examples}{examples}
+\crefname{warn}{warning}{warnings}
+\crefname{obs}{observation}{observations}
+\crefname{goal}{goal}{goals}
+\crefname{assu}{assumption}{assumptions}
+\crefname{str}{strategy}{strategies}
+\crefname{red}{reduction}{reductions}
+\crefname{prelim}{preliminaries}{preliminaries}
+\crefname{quest}{question}{questions}
+\crefname{conj}{conjecture}{conjectures}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\setlist[enumerate]{itemsep=0.2cm,label={\upshape (\arabic*)},ref=\arabic*,leftmargin=*}
+
+% Define the \justifyunder macro
+\newcommand{\justyu}[1]{%
+  \mathclap{\scriptsize \raisebox{-0.5em}{\text{\shortstack{#1}}}}%
+}
+
+% ============================================================================
+% Math macros
+% ============================================================================
+
+% mathcal
+
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cI}{\mathcal{I}}
+\newcommand{\cJ}{\mathcal{J}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\cR}{\mathcal{R}}
+
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\cX}{\mathcal{X}}
+\newcommand{\cY}{\mathcal{Y}}
+%\newcommand{\cR}{\mathcal {R}}
+\newcommand{\cZ}{\mathcal{Z}}
+\newcommand{\gk}{\kappa}
+% mathsf
+
+% mathscr
+
+\newcommand{\sA}{\mathscr{A}}
+\newcommand{\sB}{\mathscr{B}}
+\newcommand{\sC}{\mathscr{C}}
+\newcommand{\sD}{\mathscr{D}}
+\newcommand{\sE}{\mathscr{E}}
+\newcommand{\sF}{\mathscr{F}}
+\newcommand{\sG}{\mathscr{G}}
+\newcommand{\sH}{\mathscr{H}}
+\newcommand{\sI}{\mathscr{I}}
+\newcommand{\sJ}{\mathscr{J}}
+\newcommand{\sK}{\mathscr{K}}
+\newcommand{\sL}{\mathscr{L}}
+\newcommand{\sM}{\mathscr{M}}
+\newcommand{\sO}{\mathscr{O}}
+\newcommand{\sP}{\mathscr{P}}
+\newcommand{\sQ}{\mathscr{Q}}
+\newcommand{\sR}{\mathscr{R}}
+\newcommand{\sS}{\mathscr{S}}
+\newcommand{\sT}{\mathscr{T}}
+\newcommand{\sU}{\mathscr{U}}
+\newcommand{\sV}{\mathscr{V}}
+\newcommand{\sX}{\mathscr{X}}
+\newcommand{\sY}{\mathscr{Y}}
+\newcommand{\sZ}{\mathscr{Z}}
+
+
+%%%% math operators %%%%
+\renewcommand{\tminus}{\text{-}}
+\newcommand{\shortm}{\raisebox{2pt}{\rule{2.5pt}{0.4pt}}}
+
+
+% categories are typeset in mathrm
+\newcommand{\cat}[1]{\mathrm{#1}}
+
+% shortcut for finite animae with slight spacing modifications
+\newcommand{\Ani}{\mathrm{Ani}} 
+\newcommand{\FinAn}{\smash{\cat{An}_{*/}^{\mathrm{fin}}}\vphantom{\cat{An}_{*/}}}
+
+% limits and colimits
+\DeclareMathOperator{\colimit}{colim}
+\DeclareMathOperator{\hocolimit}{hocolim}
+\newcommand{\colimitu}[1]{\underset{#1}{\colimit}}
+\DeclareMathOperator{\holimit}{holim}
+\DeclareMathOperator{\limit}{lim}
+\newcommand{\limitu}[1]{\underset{#1}{\limit}}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\ima}{im}
+\DeclareMathOperator{\length}{length}
+
+%Homological Algebra
+\DeclareMathOperator{\tot}{Tot}
+\newcommand{\module}[1]{{#1}\text{-}\mathrm{Mod}}
+\newcommand{\modfin}[1]{{#1}\text{-}\mathrm{Mod}^{\mathrm{fin}}}
+\newcommand{\normmod}[1]{{#1}\text{-}\mathfrak{M}\mathrm{od}^{\mathrm{fin}}}
+\newcommand{\alge}[1]{{#1}\text{-}\mathrm{Alg}}
+\newcommand{\finalg}[1]{{#1}\text{-}\mathrm{Alg}^{\mathrm{fin}}}
+\newcommand{\finban}[1]{{#1}\text{-}\mathrm{Ban}^{\mathrm{fin}}}
+\DeclareMathOperator{\chain}{Ch}
+\DeclareMathOperator{\Tor}{Tor}
+
+
+%MappingSpaces
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\map}{map}
+\DeclareMathOperator{\Span}{Span}
+\newcommand{\inhom}{\underline{\operatorname{Hom}}}
+\DeclareMathOperator{\derhom}{\mathscr{H}om}
+
+
+
+% simplicial objects 
+\newcommand{\sN}{\operatorname{N}(\Delta^{\mathrm{op}})}
+\DeclareMathOperator{\sSet}{\mathbf{Set}^{\Delta^{\mathrm{op}}}}
+\newcommand{\scC}{\mathcal{C}^{\Delta^\mathrm{op}}}
+\newcommand{\scX}{\mathcal{X}^{\Delta^\mathrm{op}}}
+
+
+
+% algebraic geometry
+\DeclareMathOperator{\spec}{Spec}
+\newcommand{\Spf}{\operatorname{Spf}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Bun}{\operatorname{Bun}}
+\newcommand{\Div}{\operatorname{Div}}
+\DeclareMathOperator{\der}{D}
+\newcommand{\an}[1]{{#1}^{\mathrm{an}}}
+\DeclareMathOperator{\laone}{L_{\mathbb{A}^1}}
+\DeclareMathOperator{\corr}{Cor_{/k}}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\car}{char}
+\DeclareMathOperator{\codim}{codim}
+\DeclareMathOperator{\depth}{depth}
+\DeclareMathOperator{\ass}{Ass}
+\DeclareMathOperator{\etnb}{Nb_{\et}}
+\DeclareMathOperator{\gal}{Gal}
+\DeclareMathOperator{\trdeg}{trdeg}
+\DeclareMathOperator{\motiv}{\mathcal{S}pc}
+\newcommand{\smsp}{\mathrm{Sm}^{\mathrm{sep}}_{/k}}
+
+
+% topology 
+\DeclareMathOperator{\cnerve}{\check{C}}
+\DeclareMathOperator{\ext}{Ext}
+\DeclareMathOperator{\deck}{Deck}
+
+% arrows
+% closed immersion arrow
+
+\newcommand{\closedimmersion}{
+  \mathrel{\tikz[baseline=-0.5ex]{
+    \draw[->,line width=0.4pt] (0,0) -- (0.6,0);
+    \draw[line width=0.4pt] (0.3,-0.1) -- (0.3,0.1);
+  }}
+}
+
+\newcommand{\openimmersion}{%
+  \mathrel{\tikz[baseline=-0.5ex]{
+    \draw[->,line width=0.4pt] (0,0) -- (0.6,0);               % main arrow
+    \filldraw[white] (0.3,0) circle (0.065);                   % white circle background
+    \draw (0.3,0) circle (0.065);                              % circle outline
+}}}
+
+% Adjunction arrows
+\newcommand{\adj}[2]{\underset{#1}{\overset{#2}{\leftrightarrows}}
+}
+
+\newcommand{\tadj}[5]{
+  \[
+    \begin{tikzcd}[cramped]
+     {#1}  \ar[r, bend right=25,swap, " {#3}"] \ar[r, bend left=25, " {#5}"] &  {#2} \ar[l, " {#4}"] 
+\end{tikzcd}
+\]
+}
+
+\newcommand{\tadjc}[3]{\vcenter{
+\hbox{
+\begin{tikzcd}[cramped]
+    \Ani_{/L} \ar[r, "#1"] & \Ani_{/K} \ar[l, bend right=25,swap, "#2"] \ar[l, bend left=25, "#3"]
+\end{tikzcd}}}}
+
+
+%% Quantum
+
+
+%% ZX dualities
+\DeclareMathOperator{\dZX}{d_{\mathrm{ZX}}}
+\DeclareMathOperator{\delZX}{\delta_{\mathrm{ZX}}}
+
+%% Switching horizontal and vertical qubits
+
+\DeclareMathOperator{\hv}{{hv}}
+
+%% Tile  Codes
+\newcommand{\ktile}{\mathbf{K}_{\mathrm{tile}}}
