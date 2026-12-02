@@ -1,0 +1,110 @@
+% Mathematical commands
+\newcommand{\eqa}[1]{\begin{equation*}\begin{aligned}#1\end{aligned}\end{equation*}}
+
+% Bracket commands
+\newcommand{\lr}[1]{\left(#1\right)}
+\newcommand{\Lr}[1]{\left[#1\right]}
+\newcommand{\LR}[1]{\{#1\}}
+\newcommand{\Norm}[1]{\left|#1\right|}
+
+
+% Quantum mechanics commands
+\newcommand{\ketbra}[2]{\ket{#1}\bra{#2}}
+\newcommand{\lbra}[2]{\leftindex_{#1}{\bra{#2}}}
+\newcommand{\ketbraK}[2]{\ket{#1}_K\leftindex_K{\bra{#2}}}
+
+% Math operator commands
+\newcommand{\sgn}[1]{\text{sgn}\lr{#1}}
+\newcommand{\Mat}{\mathrm{Mat}}
+\newcommand{\Tr}{\text{Tr}}
+\newcommand{\im}{\mathrm{im}\text{ }}
+\renewcommand{\ker}{\mathrm{ker}\text{ }}
+\newcommand{\rank}{\mathrm{rank}\text{ }}
+\newcommand{\Span}{\mathrm{span}}
+\newcommand{\colsp}{\mathrm{ColSpan}}
+\newcommand{\diag}{\mathrm{diag}}
+\newcommand{\cnot}[2]{\mathit{CNOT}_{#1\to #2}}
+\newcommand{\bcnot}[2]{\bar{\mathit{CNOT}}_{#1\to #2}}
+\newcommand{\cz}{\mathit{CZ}}
+\newcommand{\sgate}{\mathit{S}}
+\newcommand{\bsgate}{\bar{\mathit{S}}}
+\newcommand{\hgate}{\mathit{H}}
+\newcommand{\swap}[2]{\mathit{SWAP}_{#1, #2}}
+\newcommand{\bswap}[2]{\bar{\mathit{SWAP}}_{#1, #2}}
+\newcommand{\aut}{\mathit{Aut}}
+\newcommand{\rowsp}{\mathrm{rowspan}\ }
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\depth}{\mathrm{depth}}
+
+% Calligraphic letters
+\newcommand{\Hil}{\mathcal{H}}
+\newcommand{\Env}{\mathcal{E}}
+\newcommand{\KC}{{K^{\mathcal{C}}}}
+\newcommand{\TrKC}{\Tr_{K^{\mathcal{C}}}}
+\newcommand{\AAA}{\mathcal{A}}
+\newcommand{\BBB}{\mathcal{B}}
+\newcommand{\CCC}{\mathcal{C}}
+\newcommand{\GGG}{\mathcal{G}}
+\newcommand{\LLL}{\mathcal{L}}
+\newcommand{\MMM}{\mathcal{M}}
+\newcommand{\NNN}{\mathcal{N}}
+\newcommand{\SSS}{\mathcal{S}}
+\newcommand{\PPP}{\mathcal{P}}
+\newcommand{\QQQ}{\mathcal{Q}}
+\newcommand{\UUU}{\mathcal{U}}
+
+% Blackboard letters
+\newcommand{\BB}{\mathbb{B}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\PP}{\mathbb{P}}
+
+% Math operators
+\newcommand{\op}{\ \oplus\ }
+\newcommand{\ox}{\otimes_R}
+\newcommand{\x}{\times}
+\renewcommand{\mod}{\text{ }\mathrm{mod}\text{ }}
+
+% Chain complex command
+\newcommand{\chain}[2]{\mathcal{#1}^{#2}:{#1}_1^{#2}\xrightarrow{\partial_1^{#2}}{#1}_0^{#2}}
+
+% Text commands
+\newcommand{\tor}{\text{ or }}
+\newcommand{\tand}{\text{ and }}
+\newcommand{\tif}{\text{if }}
+\newcommand{\tst}{\text{ s.t. }}
+\newcommand{\tiff}{\text{ iff }}
+
+% Color command
+\newcommand{\red}[1]{{\color{red}{#1}}}
+
+% Project-specific commands
+\newcommand{\supp}{\mathrm{supp }}
+\newcommand{\HWR}{\mathrm{HW}_R}
+\newcommand{\wt}{\mathrm{wt}}
+\newcommand{\LP}{\mathrm{LP}}
+\newcommand{\bZ}{\bar{Z}}
+\newcommand{\bX}{\bar{X}}
+\newcommand{\bket}[1]{\ket{\overline{#1}}}
+\newcommand{\BZ}{\BB\bZ}
+\newcommand{\BX}{\BB\bX}
+\newcommand{\an}{\text{Anci}}
+\newcommand{\circuit}{\mathrm{circuit}}
+\renewcommand{\hom}{\mathrm{Hom}}
+\newcommand{\aux}{\mathrm{aux}}
+
+
+% LP commands
+\newcommand{\cc}{\mathrm{CC}}
+\newcommand{\lpab}{\LP(H_a,H_b)}
+\newcommand{\ccab}{\cc(H_a,H_b)}
+\newcommand{\lpAB}{\LP(H_a',H_b')}
+\newcommand{\lpAb}{\LP(H_a',H_b)}
+\newcommand{\lpaB}{\LP(H_a,H_b')}
+
+% Code and other commands
+\newcommand{\code}[1]{[\![#1]\!]}
+\newcommand{\lef}{\mathrm{left}}
+\newcommand{\rig}{\mathrm{right}}
