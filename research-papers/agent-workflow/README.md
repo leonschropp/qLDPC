@@ -1,14 +1,13 @@
 # Working on Tile codes in this fork
 
-From the repository root, give a new agent this initial instruction, with the task you want it to perform.
+Start Codex from the trusted research fork root so it discovers the project skill and named roles.
 
-> Read AGENTS.md and research-papers/agent-workflow/README.md.
-> Follow their reading order, then carry out the specified task in research-papers/agent-workflow/implementation-plan.md.
+```bash
+codex '$tile-workflow Resume the current Tile-code task. Use the named planner, coder, and fresh reviewers.'
+```
 
-This explicit path makes the fork context discoverable even for a tool that only loads root instructions.
-Read the [repository instructions](../../AGENTS.md) and [project goals](../../README.md#sec-goals), then the [math specification](math-spec.md) and [implementation plan](implementation-plan.md).
-The plan ends with a complete first-task prompt.
-For a review, give the reviewer its angle, the revision and working-tree scope, the coordinator’s brief, and the same reading order.
+For planning alone, ask for a “brief and independent critique only.” The coordinator reads the [repository instructions](../../AGENTS.md), [project goals](../../README.md#sec-goals), [math specification](math-spec.md), and [current handoff](implementation-plan.md#current-handoff).
+With another client, explicitly supply those paths and [.agents/skills/tile-workflow/SKILL.md](../../.agents/skills/tile-workflow/SKILL.md). The role instructions are in [.codex/agents](../../.codex/agents).
 
 ## Enter or build the environment
 
@@ -91,27 +90,18 @@ Stage new paths explicitly so the wrappers can discover them through Git.
 Inspect the whole diff from the merge base for review, including unstaged edits to tracked files.
 On a documentation-only diff, incremental coverage has no Python files to select.
 
-## Source updates and Git boundaries
+## Research fork and upstream worktree
 
-The fork baseline is `5d7e575ede9cd66933774038f29c2cf79908c8d3`.
-The four source directories, including manuscript build products, are already in its history.
-The manuscript is in [fold-transversal-gates-tile-codes](../fold-transversal-gates-tile-codes/).
+The TeX and PDF are archived inputs at `5d7e575ede9cd66933774038f29c2cf79908c8d3`. Their paths and the definition used here are recorded in the math specification. Fork main already contains the papers.
 
-To refresh the math context after an author revision:
+Before public integration, inspect `git remote -v`. If the canonical remote is absent, add it once. Verify its URL, fetch main, and create the contribution branch from that revision.
 
 ```bash
-git status --short --branch
-git ls-tree HEAD:research-papers
-git diff 5d7e575ede9cd66933774038f29c2cf79908c8d3 -- research-papers/fold-transversal-gates-tile-codes/
-sha256sum research-papers/fold-transversal-gates-tile-codes/fold-transversal-tile.pdf
+git remote add upstream https://github.com/qLDPCOrg/qLDPC.git  # once
+git remote get-url upstream
+git fetch upstream main:refs/remotes/upstream/main
+git worktree add -b tile-code ../qLDPC-tile-pr upstream/main
+codex --add-dir ../qLDPC-tile-pr '$tile-workflow Plan integration in ../qLDPC-tile-pr. Read the handoff here.'
 ```
 
-Read changed TeX and includes, inspect formulas and figures in the corresponding PDF, and update the source revision, theorem labels, hypotheses, and evidence in the math spec.
-Check untracked chapter files shown by Git separately.
-If the PDF and TeX describe different revisions, identify both and mark affected tasks provisional until reconciled.
-Re-derive affected check supports and ranks before reusing fixtures.
-
-Keep papers, their build products, and these notes on the research fork.
-For an eventual upstream contribution, start a separate worktree/branch at the verified current qLDPCOrg main revision and carry across only the reviewed library, test, and documentation changes.
-A branch based on this fork’s main already contains the paper commit.
-Inspect both `git diff --cached --name-status` before committing and the complete diff against the target base before proposing upstream work.
+Give workers both absolute paths. In the target worktree read its own AGENTS.md and standards, build its own editable environment as above, and check its import path. Carry across only agreed library code, self-contained tests, and public documentation. In that worktree run the drafting checks and `python checks/coverage_.py -i upstream/main`. Inspect `git status --short`, `git diff --cached --name-status` before committing and `git diff --name-status upstream/main...HEAD` for the whole proposed contribution. The user decides when to publish.

@@ -53,22 +53,17 @@ Exact support, commutation, and rank checks certify properties of the evaluated 
 Record the parameter range of any finite sweep.
 Use a general argument, such as the boundary projection calculation in the math spec, for a family-wide guarantee.
 
-Use one coordinator/writer and the checkout’s [review procedure](../../docs/source/contributing/reviewing.rst).
+Use one coordinator and a dedicated implementation writer and the checkout’s [review procedure](../../docs/source/contributing/reviewing.rst).
 Select when and which review to run under the [root instructions](../../AGENTS.md).
 When a review is called for, general constructions and public additions suit full review.
 For each full-review round assign fresh read-only reviewers separately to mathematical correctness, testing, and the applicable writing, code, clarity, simplicity, or API angles.
 Give each reviewer the scope, decisions, earlier findings and dispositions, and the anytime and incremental coverage results.
 Reviewers read changed files whole and report each finding with location, consequence, evidence, and a suggested fix, marking significance by the procedure.
 Quick reviews use one fresh reviewer per round.
-The coordinator revises and runs the next round when required.
+The coder revises for the coordinator, who runs the next round when required.
 Use separate worktrees and editable environments for concurrent writers so one install cannot target another writer’s checkout.
 Reviewers can read a shared worktree while its contents are stable.
 
-## First task prompt
+## Current handoff
 
-> From the qLDPC repository root, read AGENTS.md and research-papers/agent-workflow/README.md, then follow task 1 in implementation-plan.md and its linked math-spec.md.
-> Prepare the 18-qubit geometric fixture for D=1, L=M=3, f=1+x+xy, g=1+y+xy in fork-local research files.
-> Read the check displacements from Proposition 1.6 and translate and clip them by hand on a labeled grid.
-> Record the X- and Z-check supports, including opposite boundaries, before comparing them entry by entry with a separate matrix computation from the same definition.
-> Verify the two field ranks, commutation, and the dimension against the worked example, documenting which evidence comes from which route.
-> Limit the change to this single fixture and its verification, and report drafting checks and review findings.
+The research worktree is the fork root, branch `create-harness`. The archived source revision is `5d7e575e`. Task 1 starts from the specification at `3a7a2309`. Its owned file is `research-papers/agent-workflow/tile_fixture_test.py`. Use the fork environment and the explicit test path. Complete the fixture before assigning task 2. Public integration requires the user's choice of interface.
