@@ -59,7 +59,7 @@ uv pip install --python .venv/ci-lint/bin/python -e . --group ci-lint
 
 ## Verify the checkout
 
-Run the anytime checks individually and use the four test files for a targeted baseline.
+Run the anytime checks individually and use the three test files for a targeted baseline.
 The test wrapper sets the Numba thread limit and disables network sockets.
 
 ```bash
@@ -68,12 +68,12 @@ python checks/lint_.py
 MYPY_CACHE_DIR=.venv/mypy-ci-cache .venv/ci-lint/bin/python checks/mypy_.py
 python checks/pytest_.py \
   src/qldpc/objects/complexes_test.py src/qldpc/codes/common_test.py \
-  src/qldpc/math_test.py src/qldpc/circuits/encoding_test.py
+  src/qldpc/math_test.py
 python checks/coverage_.py -i
 ```
 
 At the recorded revision the checkout import and pip dependency check passed.
-Formatting and lint passed, CI-group mypy passed over 395 files, and the four targeted files passed all 153 tests.
+Formatting and lint passed, CI-group mypy passed over 395 files, and the three targeted files passed all 124 tests.
 Incremental coverage selected zero Python files for this documentation change.
 The extended checks, notebook runs, and GAP integration runs are outside this baseline.
 
@@ -83,8 +83,7 @@ The test files exercise the interfaces that later tasks will use.
 | --- | --- |
 | [ChainComplex](../../src/qldpc/objects/complexes.py) | [Chain tests](../../src/qldpc/objects/complexes_test.py) check composition, incompatible maps, fields, and duals |
 | [CSSCode](../../src/qldpc/codes/common.py) | [Code tests](../../src/qldpc/codes/common_test.py) check subsystem hints and validated logical representatives |
-| [Finite-field and Pauli operations](../../src/qldpc/math.py) | [Math tests](../../src/qldpc/math_test.py) check signed symplectic conventions and the loss of Pauli phase in support vectors |
-| [Logical tableau](../../src/qldpc/circuits/encoding.py) | [Encoding tests](../../src/qldpc/circuits/encoding_test.py) check signed logical Paulis and reject a physical Pauli that flips a stabilizer |
+| [Finite-field linear algebra](../../src/qldpc/math.py) | [Math tests](../../src/qldpc/math_test.py) check field selection and basis operations |
 
 For a changed Python module, pass its co-located test file to `python checks/pytest_.py`.
 The [validation guide](../../docs/source/contributing/index.rst#validation-commands) describes incremental coverage and the extended checks.
@@ -110,7 +109,7 @@ sha256sum research-papers/fold-transversal-gates-tile-codes/fold-transversal-til
 Read changed TeX and includes, inspect formulas and figures in the corresponding PDF, and update the source revision, theorem labels, hypotheses, and evidence in the math spec.
 Check untracked chapter files shown by Git separately.
 If the PDF and TeX describe different revisions, identify both and mark affected tasks provisional until reconciled.
-Re-derive affected fixtures and signed logical claims before reusing them.
+Re-derive affected check supports and ranks before reusing fixtures.
 
 Keep papers, their build products, and these notes on the research fork.
 For an eventual upstream contribution, start a separate worktree/branch at the verified current qLDPCOrg main revision and carry across only the reviewed library, test, and documentation changes.
