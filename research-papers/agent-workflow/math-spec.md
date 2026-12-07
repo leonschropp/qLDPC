@@ -22,7 +22,8 @@ $$
 $$
 
 **The Tile code** $\mathbf K_{\mathrm{tile}}(f,g,D,M,L)$ is the CSS code associated to the complex obtained by twisting $\mathcal K^\bullet(f,g)$ by $\mathcal O_P(L+D-1,-M+D-1)$ and applying $H^1(P,-)$ to each term and arrow (Definition A.7).
-In the convention of Definition 1.3, the preferred bases in degrees $-2,-1,0$ label Z-checks, physical qubits, and X-checks respectively.
+Here the preferred bases in degrees $-2,-1,0$ label X-checks, physical qubits, and Z-checks, respectively.
+The archived Definition 1.3 interchanges the X- and Z-check labels.
 
 ## Explicit complex
 
@@ -31,13 +32,15 @@ Proposition 1.6 and Notation 1.7 give the following concrete form of A.7, derive
 
 $$
 \underbrace{V_{L-D-1,M+D-1}}_{A}
-\xrightarrow{\ H_Z^T\ }
+\xrightarrow{\ H_X^T\ }
 \underbrace{V_{L-1,M-1}^{h}\oplus V_{L-1,M-1}^{v}}_{B}
-\xrightarrow{\ H_X\ }
+\xrightarrow{\ H_Z\ }
 \underbrace{V_{L+D-1,M-D-1}}_{C}.
 $$
 
-With column vectors, $H_Z^T u=(g_*u,f_*u)$ and $H_X(h,v)=f_*h+g_*v$.
+In the dual bases the dual complex is $C^* \xrightarrow{H_Z^T} B^* \xrightarrow{H_X} A^*$.
+
+With column vectors, $H_X^T u=(g_*u,f_*u)$ and $H_Z(h,v)=f_*h+g_*v$.
 Each $p_*$ multiplies by $p$ and projects to the indicated target.
 In an arrow with target $V_{l,m}$, a monomial $x^ay^b$ in $p$ contributes $e_{i+a,j-b}$ to $p_*e_{i,j}$ exactly when $0\le j-b\le m$.
 The $x$ index already fits by the degree bound.
@@ -50,12 +53,12 @@ This last choice orders the manuscript’s check labels.
 
 | Check matrix | Rows | Columns | Support of one row |
 | --- | ---: | ---: | --- |
-| $H_Z$ | $(L-D)(M+D)$ | $2LM$ | The two components of $H_Z^T e_{i,j}$ for the given basis vector of $A$ |
-| $H_X$ | $(L+D)(M-D)$ | $2LM$ | All qubits whose image under $H_X$ has coefficient one at the given basis vector of $C$ |
+| $H_X$ | $(L-D)(M+D)$ | $2LM$ | The two components of $H_X^T e_{i,j}$ for the given basis vector of $A$ |
+| $H_Z$ | $(L+D)(M-D)$ | $2LM$ | All qubits whose image under $H_Z$ has coefficient one at the given basis vector of $C$ |
 
 For a check on the boundary rule, consider the two paths from $A$ to $C$.
 An intermediate index $j<0$ stays below zero, and one with $j\ge M$ can decrease by at most $D$, leaving it above the final maximum $M-D-1$.
-Both paths therefore give the final projection of the same product $fg$, so their sum $H_XH_Z^T$ vanishes over $\mathbb F_2$.
+Both paths therefore give the final projection of the same product $fg$, so their sum $H_ZH_X^T$ vanishes over $\mathbb F_2$.
 The encoded dimension is $k=2LM-\operatorname{rank}_2 H_X-\operatorname{rank}_2 H_Z$.
 Substituting the check counts for these ranks requires both matrices to have full row rank.
 
@@ -63,14 +66,14 @@ Substituting the check counts for these ranks requires both matrices to have ful
 
 As an implementation fixture, take $D=1$, $L=M=3$, $f=1+x+xy$, and $g=1+y+xy$.
 These are chosen inputs at the smallest sizes allowed by A.5.
-For the Z-check at $(0,0)$, multiplication of $e_{0,0}=1$ leaves $1$ in the horizontal component and $1+x$ in the vertical component after projection.
-For the X-check at $(0,0)$, read off which physical basis vectors contribute to the constant monomial in $C$.
+For the X-check at $(0,0)$, multiplication of $e_{0,0}=1$ leaves $1$ in the horizontal component and $1+x$ in the vertical component after projection.
+For the Z-check at $(0,0)$, read off which physical basis vectors contribute to the constant monomial in $C$.
 
 | Check | Physical qubits in its support |
 | --- | --- |
-| Z at $(0,0)$ | $h_{0,0},\ v_{0,0},\ v_{1,0}$ |
-| Z at $(0,3)$ | $h_{0,2},\ h_{1,2},\ v_{1,2}$ |
-| X at $(0,0)$ | $h_{0,0},\ v_{0,0},\ v_{0,1}$ |
+| X at $(0,0)$ | $h_{0,0},\ v_{0,0},\ v_{1,0}$ |
+| X at $(0,3)$ | $h_{0,2},\ h_{1,2},\ v_{1,2}$ |
+| Z at $(0,0)$ | $h_{0,0},\ v_{0,0},\ v_{0,1}$ |
 
-The opposite Z boundary at $j=3$ retains precisely the terms containing $y$, since $j-b$ must lie in $\{0,1,2\}$.
+The opposite X boundary at $j=3$ retains precisely the terms containing $y$, since $j-b$ must lie in $\{0,1,2\}$.
 Both matrices are $8\times18$ and exact binary elimination gives rank 8 for each, hence $k=2$ for this example.

@@ -25,8 +25,8 @@ Run the baseline tests in the README and any new fixture test by its file path.
 Keep the first implementation private to the research work.
 Specify the input representation and how it enforces degree, coefficient, and size constraints before writing the constructor.
 
-**Accept** when the untouched fixture passes and a nonsquare patch has the expected unequal endpoint sizes.
-Test both clipping directions and $H_X H_Z^T=0$ over the field.
+**Accept** when the untouched fixture passes, both matrices produced by the constructor agree entry by entry with the fixture’s literal ordered supports, and a nonsquare patch has the expected unequal endpoint sizes.
+Test both clipping directions and $H_Z H_X^T=0$ over the field.
 Exercise the rejection of each enforced input constraint, including $D=0$, equality at either strict size boundary, and a polynomial missing degree $D$ in one variable.
 Include a rank-deficient allowed input when testing $k$ so that a hard-coded $2D^2$ fails.
 Keep the projection argument alongside any general commutation guarantee.
@@ -37,7 +37,8 @@ Run the constructor’s focused tests, the chain/CSS baselines, and drafting che
 **Prerequisite and output.** Once matrix behavior and the intended public input have been reviewed, propose a construction module under `src/qldpc/codes/quantum/` and the public exports required by the [implementation standard](../../docs/source/contributing/standards/implementation.rst).
 Use `galois.GF2` matrices and `qldpc.codes.CSSCode(H_X, H_Z, is_subsystem_code=False)`.
 Explicitly requesting a stabilizer code makes a commutation error fail.
-At the chain interface this presentation is `qldpc.objects.ChainComplex([H_X, H_Z.T])`, with `op(1)` and `op(2)` acting on columns in decreasing chain degree.
+Construct the chain complex as `qldpc.objects.ChainComplex([H_Z, H_X.T])`.
+On column vectors, apply `op(2) = H_X.T` first and then `op(1) = H_Z`.
 The source’s degree $-i$ is qLDPC chain degree $i$ here.
 The finite patch needs truncated multiplication.
 The `BBCode` constructor uses cyclic shifts for its periodic boundaries.
