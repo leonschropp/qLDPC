@@ -42,6 +42,7 @@ from .self_orthogonal import (
     QuantumReedMullerCode,
 )
 from .surface import GeneralizedSurfaceCode, SurfaceCode, T4Code, ToricCode
+from .tile import TileCode
 from .trivial import TrivialCode
 from .two_block import BBCode, GALACode, MBCode, TBCode
 
@@ -79,6 +80,7 @@ __all__ = [
     "T4Code",
     "TBCode",
     "TetrahedralCode",
+    "TileCode",
     "ToricCode",
     "TrivialCode",
     "TwoGrossCode",
