@@ -1,7 +1,7 @@
 # The Tile code and its finite chain complex
 
 A Tile code is a binary CSS code on a rectangular patch, with horizontal and vertical qubits and checks determined by two polynomials.
-The definitions, formulas, and numbering below follow the version of Leon Schropp’s manuscript archived in this fork at `5d7e575e`.
+The construction and numbering follow the version of Leon Schropp’s manuscript archived in this fork at `5d7e575e`.
 [TeX source](../fold-transversal-gates-tile-codes/fold-transversal-tile.tex) · [PDF, pp. 1–3 and 11–13](../fold-transversal-gates-tile-codes/fold-transversal-tile.pdf)
 
 ## Definition

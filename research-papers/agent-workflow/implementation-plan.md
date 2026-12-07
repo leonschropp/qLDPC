@@ -67,4 +67,14 @@ Reviewers can read a shared worktree while its contents are stable.
 
 ## Current handoff
 
-The research worktree is the fork root, branch `create-harness`. The archived source revision is `5d7e575e`. Task 1 starts from the specification at `3a7a2309`. Its owned file is `research-papers/agent-workflow/tile_fixture_test.py`. Use the fork environment and the explicit test path. Complete the fixture before assigning task 2. Public integration requires the user's choice of interface.
+The research worktree is the fork root, branch `create-harness`.
+Use the construction archived at `5d7e575e` with the check labels in the [mathematical specification](math-spec.md).
+
+Task 1 is complete.
+The [18-qubit fixture](tile_fixture_test.py) passed a one-round quick review before the check labels were corrected.
+With the corrected labels, it passed focused testing, incremental coverage, and a one-round full review.
+The hand-derived supports agree with the independent polynomial evaluation.
+Exchanging the X- and Z-check matrices fails the support comparison at the first X-check row.
+Swapping the horizontal and vertical column blocks also fails the comparison while preserving both ranks and commutation.
+
+Task 2 is next. Plan a private rectangular matrix constructor in the fork and use the accepted fixture’s literal ordered supports as its 18-qubit regression oracle. Use the fork environment and pass the fixture’s explicit path to the test wrapper. Public integration requires the user’s choice of interface.
