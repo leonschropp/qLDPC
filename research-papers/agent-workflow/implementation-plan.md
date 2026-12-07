@@ -67,11 +67,11 @@ Reviewers can read a shared worktree while its contents are stable.
 
 ## Current handoff
 
-The research worktree is the fork root, branch `create-harness`.
+The research harness lives on `create-harness`. Continue implementation on `tile-codes`.
 Use the construction archived at `5d7e575e` with the check labels in the [mathematical specification](math-spec.md).
 
 Task 1 is complete.
-The [18-qubit fixture](tile_fixture_test.py) passed a one-round quick review before the check labels were corrected.
+The 18-qubit fixture (`research-papers/agent-workflow/tile_fixture_test.py` on `tile-codes`) passed a one-round quick review before the check labels were corrected.
 With the corrected labels, it passed focused testing, incremental coverage, and a one-round full review.
 The hand-derived supports agree with the independent polynomial evaluation.
 Exchanging the X- and Z-check matrices fails the support comparison at the first X-check row.
