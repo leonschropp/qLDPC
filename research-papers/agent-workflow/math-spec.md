@@ -1,8 +1,8 @@
 # The Tile code and its finite chain complex
 
 A Tile code is a binary CSS code on a rectangular patch, with horizontal and vertical qubits and checks determined by two polynomials.
-The construction and numbering follow the version of Leon Schropp’s manuscript archived in this fork at `5d7e575e`.
-[TeX source](../fold-transversal-gates-tile-codes/fold-transversal-tile.tex) · [PDF, pp. 1–3 and 11–13](../fold-transversal-gates-tile-codes/fold-transversal-tile.pdf)
+The construction and section numbers below follow the version of Leon Schropp’s manuscript used for the fixture.
+For the current TeX source and PDF, see [Reading the working manuscript](README.md#sec-working-manuscript).
 
 ## Definition
 
@@ -23,7 +23,7 @@ $$
 
 **The Tile code** $\mathbf K_{\mathrm{tile}}(f,g,D,M,L)$ is the CSS code associated to the complex obtained by twisting $\mathcal K^\bullet(f,g)$ by $\mathcal O_P(L+D-1,-M+D-1)$ and applying $H^1(P,-)$ to each term and arrow (Definition A.7).
 Here the preferred bases in degrees $-2,-1,0$ label X-checks, physical qubits, and Z-checks, respectively.
-The archived Definition 1.3 interchanges the X- and Z-check labels.
+In the version used for the fixture, Definition 1.3 interchanges the X- and Z-check labels.
 
 ## Explicit complex
 

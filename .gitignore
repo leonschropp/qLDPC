@@ -1,5 +1,6 @@
 notes.txt
 .trash.*
+/research-papers/fold-transversal-gates-tile-codes
 
 # experiment results, without a trailing slash so that a symlinked results directory is ignored too
 experiments/*/results

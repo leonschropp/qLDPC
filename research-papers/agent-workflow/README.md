@@ -9,6 +9,25 @@ codex '$tile-workflow Resume the current Tile-code task. Use the named planner, 
 For planning alone, ask for a “brief and independent critique only.” The coordinator reads the [repository instructions](../../AGENTS.md), [project goals](../../README.md#sec-goals), [math specification](math-spec.md), and [current handoff](implementation-plan.md#current-handoff).
 With another client, explicitly supply those paths and [.agents/skills/tile-workflow/SKILL.md](../../.agents/skills/tile-workflow/SKILL.md). The role instructions are in [.codex/agents](../../.codex/agents).
 
+<a name="sec-working-manuscript"></a>
+### Reading the working manuscript
+
+The research fork’s local symlink `research-papers/fold-transversal-gates-tile-codes` points to the author’s private working directory.
+Git ignores the symlink, so a fresh research checkout needs its own local link.
+The [main TeX file](../fold-transversal-gates-tile-codes/fold-transversal-tile.tex) lists the chapters in reading order with `\subfile`.
+For the finite complex, consult the [Tile-code chapter](../fold-transversal-gates-tile-codes/subfiles/tile-codes.tex) and the [Čech calculation](../fold-transversal-gates-tile-codes/subfiles/cech-calculation.tex), or read the [compiled PDF](../fold-transversal-gates-tile-codes/fold-transversal-tile.pdf).
+
+Run this in the research checkout to open the main source and print the absolute path to give the planner, coder, or reviewer, including workers in other worktrees.
+
+```bash
+paper="$(git rev-parse --show-toplevel)/research-papers/fold-transversal-gates-tile-codes"
+head -c 1 "$paper/fold-transversal-tile.tex" >/dev/null && printf '%s\n' "$paper/fold-transversal-tile.tex"
+```
+
+If the link’s destination is missing inside a sandbox, mount the directory shown by `readlink "$paper"` there at the same path, read-only.
+Keep the draft out of qLDPC commits.
+Tasks covered by the tracked math specification and fixture can proceed while the draft is unavailable.
+
 ## Enter or build the environment
 
 Run from the root of the worktree you intend to use.
@@ -91,8 +110,6 @@ Inspect the whole diff from the merge base for review, including unstaged edits 
 On a documentation-only diff, incremental coverage has no Python files to select.
 
 ## Research fork and upstream worktree
-
-The TeX and PDF are archived inputs at `5d7e575ede9cd66933774038f29c2cf79908c8d3`. Their paths and the definition used here are recorded in the math specification. Fork main already contains the papers.
 
 Before public integration, inspect `git remote -v`. If the canonical remote is absent, add it once. Verify its URL, fetch main, and create the contribution branch from that revision.
 

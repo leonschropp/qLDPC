@@ -68,7 +68,8 @@ Reviewers can read a shared worktree while its contents are stable.
 ## Current handoff
 
 The research harness lives on `create-harness`. Continue implementation on `tile-codes`.
-Use the construction archived at `5d7e575e` with the check labels in the [mathematical specification](math-spec.md).
+Use the construction and check labels in the [mathematical specification](math-spec.md).
+If a needed definition in the [working manuscript](README.md#sec-working-manuscript) differs, flag the difference before changing the accepted fixture.
 
 Task 1 is complete.
 The 18-qubit fixture (`research-papers/agent-workflow/tile_fixture_test.py` on `tile-codes`) passed a one-round quick review before the check labels were corrected.
